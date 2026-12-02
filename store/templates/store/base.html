@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>GAME//VAULT</title>
+    <style>
+        :root { --bg: #0d0f14; --card: #161b24; --accent: #00f5d4; --text: #e2e8f0; --muted: #64748b; }
+        body { background: var(--bg); color: var(--text); font-family: 'JetBrains Mono', monospace; margin: 0; }
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; background: var(--card); border-bottom: 1px solid #262f40; }
+        nav a { color: var(--text); text-decoration: none; margin-right: 1.2rem; }
+        nav a:hover { color: var(--accent); }
+        .badge { background: var(--accent); color: #000; padding: 2px 8px; border-radius: 4px; font-weight: bold; }
+        .container { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
+        .card { background: var(--card); border: 1px solid #262f40; padding: 1.2rem; border-radius: 8px; }
+        button { background: var(--accent); color: #000; border: none; padding: 0.5rem 1rem; font-family: inherit; font-weight: bold; cursor: pointer; border-radius: 4px; }
+        button.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+        input, select, textarea { width: 100%; background: #0d0f14; color: var(--text); border: 1px solid #262f40; padding: 0.6rem; margin: 0.4rem 0 1rem; box-sizing: border-box; font-family: inherit; }
+    </style>
+</head>
+<body>
+<nav>
+    <div>
+        <a href="{% url 'index' %}"><strong>[GAME//VAULT]</strong></a>
+        <a href="{% url 'index' %}">Каталог</a>
+    </div>
+    <div>
+        <span>Кошик: <span class="badge">{{ cart_count }} | ${{ cart_total }}</span></span>
+        {% if user.is_authenticated %}
+            <a href="{% url 'profile' %}" style="margin-left: 1rem;">@{{ user.gamer_tag }}</a>
+            <a href="{% url 'logout' %}">Вихід</a>
+        {% else %}
+            <a href="{% url 'auth' %}?mode=login" style="margin-left: 1rem;">Вхід</a>
+            <a href="{% url 'auth' %}?mode=register">Реєстрація</a>
+        {% endif %}
+    </div>
+</nav>
+
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+</body>
+</html>

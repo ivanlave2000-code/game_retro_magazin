@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Retro Cyber Game Store</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #090118;
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(255, 0, 127, 0.18), transparent 55%),
+                linear-gradient(rgba(0, 255, 204, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 204, 0.04) 1px, transparent 1px);
+            background-size: 100% 100%, 28px 28px, 28px 28px;
+            color: #e6fffb;
+            font-family: 'Courier New', monospace;
+            margin: 0;
+            padding: 28px 20px 50px;
+        }
+        .page-wrap {
+            max-width: 1040px;
+            margin: 0 auto;
+        }
+        .hero {
+            border: 2px solid #ff007f;
+            background: linear-gradient(135deg, rgba(26, 10, 58, 0.95), rgba(13, 2, 33, 0.95));
+            padding: 22px 24px;
+            box-shadow: 0 0 18px rgba(255, 0, 127, 0.45), inset 0 0 24px rgba(0, 255, 204, 0.06);
+            margin-bottom: 24px;
+        }
+        h1 {
+            color: #ff007f;
+            text-shadow: 0 0 10px rgba(255, 0, 127, 0.8), 3px 3px 0 #00ffcc;
+            margin: 0 0 8px;
+            font-size: 28px;
+            letter-spacing: 1px;
+        }
+        .hero p {
+            margin: 0;
+            color: #00ffcc;
+            font-size: 14px;
+        }
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+        .filter-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 16px 18px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(0, 255, 204, 0.5);
+            background: rgba(26, 10, 58, 0.88);
+            box-shadow: 0 0 12px rgba(0, 255, 204, 0.14);
+        }
+        .search-input,
+        .filter-select {
+            background: #090118;
+            color: #e6fffb;
+            border: 1px solid #00ffcc;
+            padding: 8px 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+        }
+        .search-input {
+            flex: 1 1 240px;
+        }
+        .search-input:focus,
+        .filter-select:focus {
+            outline: none;
+            border-color: #ff007f;
+            box-shadow: 0 0 8px rgba(255, 0, 127, 0.5);
+        }
+        .btn-filter {
+            background: #00ffcc;
+            color: #090118;
+            border: 1px solid #00ffcc;
+            padding: 8px 16px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .btn-filter:hover {
+            background: #ff007f;
+            border-color: #ff007f;
+            color: #ffffff;
+            box-shadow: 0 0 10px rgba(255, 0, 127, 0.7);
+        }
+        h2 {
+            color: #00ffcc;
+            text-shadow: 0 0 8px rgba(0, 255, 204, 0.4);
+            font-size: 20px;
+            margin: 0 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed rgba(255, 0, 127, 0.6);
+        }
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+        @media (max-width: 760px) {
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .game-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 2px solid #ff007f;
+            padding: 18px 20px;
+            background: rgba(24, 9, 54, 0.94);
+            box-shadow: 0 0 12px rgba(255, 0, 127, 0.3);
+            transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+        }
+        .game-card:hover {
+            transform: translateY(-3px);
+            border-color: #00ffcc;
+            box-shadow: 0 0 20px rgba(0, 255, 204, 0.45);
+        }
+        .game-cover {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border: 1px solid rgba(0, 255, 204, 0.4);
+            margin-bottom: 12px;
+            background: #090118;
+        }
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        .game-card h3 {
+            margin: 0;
+            color: #00ffcc;
+            font-size: 19px;
+            text-shadow: 0 0 6px rgba(0, 255, 204, 0.35);
+        }
+        .year-badge {
+            flex-shrink: 0;
+            padding: 2px 8px;
+            font-size: 11px;
+            font-weight: bold;
+            color: #ff66b2;
+            border: 1px solid rgba(255, 102, 178, 0.6);
+            background: rgba(13, 2, 33, 0.9);
+        }
+        .game-genre {
+            margin: 0 0 10px;
+            font-size: 13px;
+            color: #9e8fd4;
+        }
+        .meta-label {
+            color: #ff66b2;
+            font-weight: bold;
+        }
+        .game-desc {
+            margin: 0;
+            line-height: 1.48;
+            color: #e6fffb;
+            font-size: 14px;
+        }
+        .price-row {
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(0, 255, 204, 0.22);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .price-text {
+            margin: 0;
+            font-size: 15px;
+            color: #00ffcc;
+        }
+        .price-val {
+            color: #ff007f;
+            font-weight: bold;
+            font-size: 19px;
+            text-shadow: 0 0 8px rgba(255, 0, 127, 0.4);
+        }
+        .card-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        a {
+            color: #00ffcc;
+            text-decoration: none;
+            border: 1px solid #00ffcc;
+            background: rgba(13, 2, 33, 0.85);
+            padding: 7px 12px;
+            display: inline-block;
+            font-size: 12px;
+            font-weight: bold;
+            transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+        }
+        a:hover {
+            background: #00ffcc;
+            color: #090118;
+            box-shadow: 0 0 10px rgba(0, 255, 204, 0.7);
+        }
+        .reset-link {
+            border-color: #ff007f;
+            color: #ff66b2;
+            font-size: 13px;
+            padding: 8px 13px;
+        }
+        .reset-link:hover {
+            background: #ff007f;
+            color: #ffffff;
+            box-shadow: 0 0 10px rgba(255, 0, 127, 0.75);
+        }
+        .wishlist-link {
+            border-color: #b86bff;
+            color: #d6a8ff;
+        }
+        .wishlist-link:hover,
+        .wishlist-link.active {
+            background: #9d4edd;
+            border-color: #d6a8ff;
+            color: #ffffff;
+            box-shadow: 0 0 10px rgba(157, 78, 221, 0.75);
+        }
+        .reviews-link {
+            border-color: #ff007f;
+            color: #ff66b2;
+        }
+        .reviews-link:hover {
+            background: #ff007f;
+            color: #ffffff;
+            box-shadow: 0 0 10px rgba(255, 0, 127, 0.75);
+        }
+        .btn-buy {
+            background: #ff007f;
+            border-color: #ff007f;
+            color: #ffffff;
+        }
+        .btn-buy:hover {
+            background: #00ffcc;
+            border-color: #00ffcc;
+            color: #090118;
+            box-shadow: 0 0 12px rgba(0, 255, 204, 0.8);
+        }
+        .btn-disabled {
+            display: inline-block;
+            padding: 7px 12px;
+            font-size: 12px;
+            font-weight: bold;
+            color: #ff66b2;
+            border: 1px dashed rgba(255, 0, 127, 0.65);
+            background: rgba(13, 2, 33, 0.6);
+            opacity: 0.75;
+            cursor: not-allowed;
+        }
+        .empty-msg {
+            grid-column: 1 / -1;
+            color: #00ffcc;
+            padding: 16px;
+            border: 1px dashed #00ffcc;
+            background: rgba(24, 9, 54, 0.7);
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrap">
+        <div class="hero">
+            <h1>🕹️ RETRO CYBER GAME VAULT</h1>
+            <p>// Вітаємо у кіберпанк-магазині ретро-ігор!</p>
+        </div>
+
+        <div class="topbar">
+            <a href="{% url 'cart_view' %}">🛒 Кошик</a>
+            <a href="{% url 'wishlist_view' %}" class="wishlist-link">💜 Бажане ({{ request.session.wishlist|length|default:0 }})</a>
+            {% if user.is_authenticated %}
+                {% if user.is_staff or user.is_superuser %}
+                    <a href="{% url 'admin_panel' %}" class="reviews-link">🛠️ Адмін-панель</a>
+                {% endif %}
+                <a href="{% url 'profile' %}">👤 Профіль ({{ user.username }})</a>
+                <a href="{% url 'logout' %}">🚪 Вийти</a>
+            {% else %}
+                <a href="{% url 'login' %}">🔑 Вхід</a>
+                <a href="{% url 'register' %}">⚡ Реєстрація</a>
+            {% endif %}
+        </div>
+
+        <form method="get" class="filter-box">
+            <input
+                type="text"
+                name="q"
+                value="{{ search_query }}"
+                placeholder="Пошук за назвою або описом..."
+                class="search-input"
+            >
+            <select name="genre" class="filter-select">
+                <option value="all">Усі жанри</option>
+                {% for g in genres %}
+                    <option value="{{ g }}" {% if selected_genre == g %}selected{% endif %}>{{ g }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="btn-filter">🔍 Знайти</button>
+            {% if search_query or selected_genre and selected_genre != 'all' %}
+                <a href="{% url 'index' %}" class="reset-link">✖ Скинути</a>
+            {% endif %}
+        </form>
+
+        <h2>Доступні ігри:</h2>
+        <div class="games-grid">
+            {% for game in games %}
+                <div class="game-card">
+                    <div>
+                        {% if game.cover %}
+                            <img src="{{ game.cover.url }}" alt="{{ game.title }}" class="game-cover">
+                        {% endif %}
+                        <div class="card-top">
+                            <h3>{{ game.title }}</h3>
+                            <span class="year-badge">{{ game.release_year }}</span>
+                        </div>
+                        <p class="game-genre"><span class="meta-label">Жанр:</span> {{ game.genre }}</p>
+                        <p class="game-desc">{{ game.description }}</p>
+                    </div>
+                    <div class="price-row">
+                        <p class="price-text"><span class="meta-label">Ціна:</span> <span class="price-val">${{ game.price }}</span></p>
+                        <div class="card-actions">
+                            <a href="{% url 'toggle_wishlist' game.id %}" class="wishlist-link {% if game.id in request.session.wishlist %}active{% endif %}">
+                                {% if game.id in request.session.wishlist %}
+                                    💜 В бажаному
+                                {% else %}
+                                    🤍 В бажане
+                                {% endif %}
+                            </a>
+                            <a href="{% url 'game_detail' game.id %}#reviews" class="reviews-link">
+                                💬 Відгуки ({{ game.reviews.count }})
+                            </a>
+                            {% if game.id in disabled_game_ids %}
+                                <span class="btn-disabled">🚫 Покупку заборонено</span>
+                            {% else %}
+                                <a href="{% url 'add_to_cart' game.id %}" class="btn-buy">📥 В кошик</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <p class="empty-msg">Ігор не знайдено або їх поки немає на складі...</p>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

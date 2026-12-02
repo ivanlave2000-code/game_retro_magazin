@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Профіль гравця - Retro Cyber Game Store</title>
+    <style>
+        body { background-color: #0d0221; color: #00ffcc; font-family: 'Courier New', monospace; margin: 0; padding: 20px; }
+        h1 { color: #ff007f; text-shadow: 2px 2px #00ffcc; }
+        .profile-card { border: 2px solid #ff007f; padding: 20px; background: #1a0a3a; box-shadow: 0 0 10px #ff007f; max-width: 500px; margin-top: 20px; }
+        a { color: #00ffcc; text-decoration: none; border: 1px solid #00ffcc; padding: 5px 10px; display: inline-block; margin-top: 15px; }
+        a:hover { background: #00ffcc; color: #0d0221; }
+    </style>
+</head>
+<body>
+    <h1>👤 КАБІНЕТ КІБЕР-ГРАВЦЯ</h1>
+    
+    <div class="profile-card">
+        <p><strong>Користувач:</strong> {{ user.username }}</p>
+        <p><strong>Gamer Tag:</strong> {% if user.gamer_tag %}{{ user.gamer_tag }}{% else %}Не вказано{% endif %}</p>
+        <p><strong>Email:</strong> {% if user.email %}{{ user.email }}{% else %}Не вказано{% endif %}</p>
+        <p><strong>Статус:</strong> Активований кібер-солдат</p>
+    </div>
+
+    <br>
+    <a href="{% url 'index' %}">⬅️ На головну</a>
+    <a href="{% url 'logout' %}" style="border-color: #ff007f; color: #ff007f;">🚪 Вийти</a>
+</body>
+</html>
+
+<div style="margin-top: 24px; padding: 20px; background: #1a0a3a; border: 2px solid #00ffcc;">
+    <h2 style="color: #ff007f; margin-top: 0;">🎮 МОЯ БІБЛІОТЕКА ІГОР</h2>
+
+    {% for entry in library %}
+        <div style="padding: 14px; margin-bottom: 12px; background: #0d0221; border-left: 3px solid #00ffcc;">
+            <div style="font-size: 17px; font-weight: bold; color: #00ffcc;">
+                {{ entry.game.title }}
+            </div>
+            <div style="font-size: 13px; color: #9e8fd4; margin-top: 4px;">
+                {{ entry.game.genre }} ({{ entry.game.release_year }}) · Замовлення №{{ entry.order_id }}
+            </div>
+            <div style="margin-top: 10px; font-size: 14px;">
+                <span style="color: #ff66b2;">Ключ активації:</span>
+                <code style="background: #1a0a3a; color: #00ffcc; padding: 4px 8px; border: 1px solid #ff007f;">
+                    {{ entry.key }}
+                </code>
+            </div>
+        </div>
+    {% empty %}
+        <p style="color: #9e8fd4;">
+            Бібліотека поки порожня. <a href="{% url 'index' %}" style="color: #00ffcc;">Перейти до каталогу ігор</a>.
+        </p>
+    {% endfor %}
+</div>
+
+<div style="margin-top: 24px; padding: 20px; background: #1a0a3a; border: 2px solid #ff007f;">
+    <h2 style="color: #00ffcc; margin-top: 0;">🧾 ІСТОРІЯ ЗАМОВЛЕНЬ</h2>
+
+    {% for order in orders %}
+        <div style="padding: 12px; margin-bottom: 12px; background: #0d0221; border-left: 3px solid #ff007f;">
+            <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+                <strong style="color: #ff007f;">Замовлення №{{ order.id }}</strong>
+                <span style="color: #00ffcc; font-weight: bold;">${{ order.total_price }}</span>
+            </div>
+            {% if order.promo_code %}
+                <div style="font-size: 13px; color: #9e8fd4; margin-top: 4px;">
+                    Промокод: {{ order.promo_code }}
+                </div>
+            {% endif %}
+        </div>
+    {% empty %}
+        <p style="color: #9e8fd4;">Замовлень ще не було.</p>
+    {% endfor %}
+</div>

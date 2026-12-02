@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Авторизація - Retro Cyber Game Store</title>
+    <style>
+        body { background-color: #0d0221; color: #00ffcc; font-family: 'Courier New', monospace; margin: 0; padding: 40px; display: flex; justify-content: center; align-items: center; height: 80vh; }
+        .auth-container { border: 2px solid #ff007f; padding: 30px; background: #1a0a3a; box-shadow: 0 0 15px #ff007f; width: 350px; }
+        h1 { color: #ff007f; text-shadow: 2px 2px #00ffcc; font-size: 24px; text-align: center; }
+        label { display: block; margin-top: 15px; color: #00ffcc; }
+        input { width: 100%; padding: 8px; margin-top: 5px; background: #0d0221; border: 1px solid #00ffcc; color: #00ffcc; box-sizing: border-box; font-family: 'Courier New', monospace; }
+        button { width: 100%; margin-top: 20px; background: #ff007f; color: white; border: none; padding: 10px; font-weight: bold; cursor: pointer; font-family: 'Courier New', monospace; }
+        button:hover { background: #00ffcc; color: #0d0221; }
+        .back-link { display: block; text-align: center; margin-top: 15px; color: #00ffcc; text-decoration: none; border: none; }
+        .back-link:hover { text-decoration: underline; background: none; }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <h1>🔑 КІБЕР-ВХІД</h1>
+        <form method="POST">
+            {% csrf_token %}
+            <label>Логин / Gamer Tag:</label>
+            <input type="text" name="username" required>
+            
+            <label>Пароль:</label>
+            <input type="password" name="password" required>
+            
+            <button type="submit">УВІЙТИ В СИСТЕМУ</button>
+        </form>
+        <a href="{% url 'index' %}" class="back-link">⬅️ На головну</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Список бажаного - Retro Cyber Game Store</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #090118;
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(255, 0, 127, 0.18), transparent 55%),
+                linear-gradient(rgba(0, 255, 204, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 204, 0.04) 1px, transparent 1px);
+            background-size: 100% 100%, 28px 28px, 28px 28px;
+            color: #e6fffb;
+            font-family: 'Courier New', monospace;
+            margin: 0;
+            padding: 28px 20px 50px;
+        }
+        .page-wrap {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .header-box {
+            border: 2px solid #00ffcc;
+            background: #1a0a3a;
+            padding: 20px 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.3);
+        }
+        h1 {
+            color: #ff007f;
+            text-shadow: 2px 2px 0 #00ffcc;
+            margin: 0 0 8px;
+            font-size: 26px;
+        }
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .wish-card {
+            border: 2px solid #ff007f;
+            background: rgba(24, 9, 54, 0.94);
+            padding: 18px 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 0 12px rgba(255, 0, 127, 0.28);
+        }
+        .wish-card h3 {
+            margin: 0 0 8px;
+            color: #00ffcc;
+            font-size: 20px;
+        }
+        .meta {
+            color: #9e8fd4;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+        .price {
+            color: #ff007f;
+            font-weight: bold;
+            font-size: 17px;
+            margin: 10px 0 14px;
+        }
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        a.btn {
+            color: #00ffcc;
+            text-decoration: none;
+            border: 1px solid #00ffcc;
+            background: #0d0221;
+            padding: 7px 13px;
+            font-size: 13px;
+            font-weight: bold;
+            display: inline-block;
+        }
+        a.btn:hover {
+            background: #00ffcc;
+            color: #090118;
+        }
+        a.btn-primary {
+            background: #ff007f;
+            border-color: #ff007f;
+            color: #ffffff;
+        }
+        a.btn-primary:hover {
+            background: #00ffcc;
+            border-color: #00ffcc;
+            color: #090118;
+        }
+        a.btn-danger {
+            border-color: #ff007f;
+            color: #ff66b2;
+        }
+        a.btn-danger:hover {
+            background: #ff007f;
+            color: #ffffff;
+        }
+        .empty-box {
+            border: 1px dashed #00ffcc;
+            background: rgba(26, 10, 58, 0.85);
+            padding: 22px;
+            color: #9e8fd4;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrap">
+        <div class="header-box">
+            <h1>💜 СПИСОК БАЖАНОГО</h1>
+            <p style="margin: 0; color: #00ffcc;">// Збережені ігри на потім</p>
+            <div class="nav-links">
+                <a href="{% url 'index' %}" class="btn">⬅️ Каталог</a>
+                <a href="{% url 'cart_view' %}" class="btn">🛒 Кошик</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'profile' %}" class="btn">👤 Профіль</a>
+                {% endif %}
+            </div>
+        </div>
+
+        {% for game in games %}
+            <div class="wish-card">
+                <h3>{{ game.title }}</h3>
+                <div class="meta">Жанр: {{ game.genre }} · Рік: {{ game.release_year }}</div>
+                <p style="margin: 0; line-height: 1.45;">{{ game.description }}</p>
+                <div class="price">${{ game.price }}</div>
+                <div class="actions">
+                    <a href="{% url 'add_to_cart' game.id %}" class="btn btn-primary">📥 Додати в кошик</a>
+                    <a href="{% url 'game_detail' game.id %}" class="btn">🔎 Деталі</a>
+                    <a href="{% url 'remove_from_wishlist' game.id %}" class="btn btn-danger">✖ Прибрати</a>
+                </div>
+            </div>
+        {% empty %}
+            <div class="empty-box">
+                Список бажаного поки порожній. Натисни «В бажане» на будь-якій грі в каталозі!
+            </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

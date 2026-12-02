@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ game.title }} - Retro Cyber Game Store</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #090118;
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(255, 0, 127, 0.18), transparent 55%),
+                linear-gradient(rgba(0, 255, 204, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 204, 0.04) 1px, transparent 1px);
+            background-size: 100% 100%, 28px 28px, 28px 28px;
+            color: #00ffcc;
+            font-family: 'Courier New', monospace;
+            margin: 0;
+            padding: 25px 20px 50px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            width: 100%;
+            max-width: 720px;
+        }
+        .game-box {
+            border: 2px solid #ff007f;
+            padding: 22px 26px;
+            background: rgba(26, 10, 58, 0.95);
+            box-shadow: 0 0 18px rgba(255, 0, 127, 0.45);
+        }
+        h1 {
+            color: #ff007f;
+            text-shadow: 0 0 10px rgba(255, 0, 127, 0.7), 2px 2px 0 #00ffcc;
+            margin-top: 0;
+            font-size: 26px;
+        }
+        .meta {
+            color: #9e8fd4;
+            font-size: 14px;
+            margin-bottom: 14px;
+        }
+        .rating-highlight {
+            color: #ff007f;
+        }
+        .game-desc {
+            line-height: 1.55;
+            color: #e6fffb;
+        }
+        .price-tag {
+            font-size: 20px;
+            font-weight: bold;
+            color: #00ffcc;
+            margin: 16px 0;
+        }
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+        a.btn {
+            color: #00ffcc;
+            text-decoration: none;
+            border: 1px solid #00ffcc;
+            background: rgba(13, 2, 33, 0.85);
+            padding: 8px 14px;
+            font-size: 13px;
+            font-weight: bold;
+            display: inline-block;
+            transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+        }
+        a.btn:hover {
+            background: #00ffcc;
+            color: #090118;
+            box-shadow: 0 0 10px rgba(0, 255, 204, 0.7);
+        }
+        a.btn-primary {
+            background: #ff007f;
+            border-color: #ff007f;
+            color: #ffffff;
+        }
+        a.btn-primary:hover {
+            background: #00ffcc;
+            border-color: #00ffcc;
+            color: #090118;
+        }
+        a.btn-wishlist {
+            border-color: #b86bff;
+            color: #d6a8ff;
+        }
+        a.btn-wishlist:hover,
+        a.btn-wishlist.active {
+            background: #9d4edd;
+            border-color: #d6a8ff;
+            color: #ffffff;
+            box-shadow: 0 0 10px rgba(157, 78, 221, 0.75);
+        }
+        .reviews-box {
+            margin-top: 30px;
+            padding: 22px 26px;
+            background: rgba(26, 10, 58, 0.95);
+            border: 2px solid #00ffcc;
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.25);
+        }
+        .reviews-box h2 {
+            color: #ff007f;
+            margin-top: 0;
+        }
+        .reviews-summary {
+            color: #00ffcc;
+            font-size: 16px;
+        }
+        .review-form {
+            margin-bottom: 24px;
+        }
+        .review-form label {
+            display: block;
+            margin-top: 12px;
+            color: #00ffcc;
+        }
+        .review-select,
+        .review-textarea {
+            margin-top: 5px;
+            padding: 8px 10px;
+            background: #0d0221;
+            color: #e6fffb;
+            border: 1px solid #00ffcc;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+        }
+        .review-textarea {
+            width: 100%;
+        }
+        .review-select:focus,
+        .review-textarea:focus {
+            outline: none;
+            border-color: #ff007f;
+            box-shadow: 0 0 8px rgba(255, 0, 127, 0.5);
+        }
+        .btn-submit {
+            margin-top: 12px;
+            padding: 10px 18px;
+            background: #ff007f;
+            color: #ffffff;
+            border: 1px solid #ff007f;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+        .btn-submit:hover {
+            background: #00ffcc;
+            border-color: #00ffcc;
+            color: #090118;
+        }
+        .login-prompt {
+            color: #9e8fd4;
+        }
+        .login-prompt a {
+            color: #00ffcc;
+        }
+        .review-item {
+            padding: 14px;
+            margin-bottom: 12px;
+            background: #0d0221;
+            border-left: 3px solid #ff007f;
+        }
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 13px;
+            color: #9e8fd4;
+        }
+        .review-author {
+            color: #00ffcc;
+        }
+        .badge-bought {
+            display: inline-block;
+            margin-left: 6px;
+            padding: 2px 7px;
+            font-size: 11px;
+            font-weight: bold;
+            color: #090118;
+            background: #00ffcc;
+            border: 1px solid #00ffcc;
+            box-shadow: 0 0 8px rgba(0, 255, 204, 0.5);
+            vertical-align: middle;
+        }
+        .review-rating {
+            color: #ff007f;
+            font-weight: bold;
+        }
+        .review-text {
+            margin: 8px 0 0;
+            color: #e6fffb;
+            white-space: pre-line;
+            line-height: 1.45;
+        }
+        .empty-reviews {
+            color: #9e8fd4;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="game-box">
+            <h1>🕹️ {{ game.title }}</h1>
+            <div class="meta">
+                <strong>Жанр:</strong> {{ game.genre }} · <strong>Рік:</strong> {{ game.release_year }}
+                {% if avg_rating %}
+                    · <strong class="rating-highlight">Рейтинг: {{ avg_rating }}/5 ★</strong>
+                {% endif %}
+            </div>
+            <p class="game-desc">{{ game.description }}</p>
+            <div class="price-tag">Ціна: ${{ game.price }}</div>
+
+            <div class="actions">
+                <a href="{% url 'add_to_cart' game.id %}" class="btn btn-primary">📥 Додати в кошик</a>
+                <a href="{% url 'toggle_wishlist' game.id %}" class="btn btn-wishlist {% if game.id in request.session.wishlist %}active{% endif %}">
+                    {% if game.id in request.session.wishlist %}💜 В бажаному{% else %}🤍 В бажане{% endif %}
+                </a>
+                <a href="{% url 'cart_view' %}" class="btn">🛒 Кошик</a>
+                <a href="{% url 'index' %}" class="btn">⬅️ На головну</a>
+            </div>
+        </div>
+
+        <div id="reviews" class="reviews-box">
+            <h2>
+                💬 ВІДГУКИ ГРАВЦІВ
+                {% if avg_rating %}
+                    <span class="reviews-summary">({{ avg_rating }} / 5 · {{ reviews.count }})</span>
+                {% endif %}
+            </h2>
+
+            {% if user.is_authenticated %}
+                <form method="POST" action="{% url 'add_review' game.id %}" class="review-form">
+                    {% csrf_token %}
+
+                    <label>Оцінка:</label>
+                    <select name="rating" class="review-select">
+                        <option value="5" {% if user_review.rating == 5 %}selected{% endif %}>★★★★★ (5/5)</option>
+                        <option value="4" {% if user_review.rating == 4 %}selected{% endif %}>★★★★☆ (4/5)</option>
+                        <option value="3" {% if user_review.rating == 3 %}selected{% endif %}>★★★☆☆ (3/5)</option>
+                        <option value="2" {% if user_review.rating == 2 %}selected{% endif %}>★★☆☆☆ (2/5)</option>
+                        <option value="1" {% if user_review.rating == 1 %}selected{% endif %}>★☆☆☆☆ (1/5)</option>
+                    </select>
+
+                    <label>Ваш відгук:</label>
+                    <textarea name="comment" rows="3" placeholder="Поділіться враженнями про гру..." required class="review-textarea">{{ user_review.comment|default:'' }}</textarea>
+
+                    <button type="submit" class="btn-submit">
+                        {% if user_review %}🔄 ОНОВИТИ ВІДГУК{% else %}⚡ ЗАЛИШИТИ ВІДГУК{% endif %}
+                    </button>
+                </form>
+            {% else %}
+                <p class="login-prompt">
+                    Щоб залишити відгук, <a href="{% url 'login' %}">увійдіть в акаунт</a>.
+                </p>
+            {% endif %}
+
+            {% for review in reviews %}
+                <div class="review-item">
+                    <div class="review-header">
+                        <span>
+                            <strong class="review-author">{{ review.user.username }}</strong>
+                            {% if review.user.id in buyer_ids %}
+                                <span class="badge-bought">✔ Куплено</span>
+                            {% endif %}
+                            · {{ review.created_at|date:"d.m.Y H:i" }}
+                        </span>
+                        <span class="review-rating">{{ review.rating }}/5 ★</span>
+                    </div>
+                    <p class="review-text">{{ review.comment }}</p>
+                </div>
+            {% empty %}
+                <p class="empty-reviews">Поки що відгуків немає — будь першим!</p>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

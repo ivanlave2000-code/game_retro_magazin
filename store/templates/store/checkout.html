@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Оформлення замовлення - Retro Cyber Game Store</title>
+    <style>
+        body {
+            background-color: #0d0221;
+            color: #00ffcc;
+            font-family: 'Courier New', monospace;
+            margin: 0;
+            padding: 30px;
+            display: flex;
+            justify-content: center;
+        }
+        .checkout-box {
+            border: 2px solid #ff007f;
+            padding: 25px 30px;
+            background: #1a0a3a;
+            box-shadow: 0 0 15px #ff007f;
+            width: 100%;
+            max-width: 460px;
+        }
+        h1 {
+            color: #ff007f;
+            text-shadow: 2px 2px #00ffcc;
+            font-size: 24px;
+            margin-top: 0;
+            text-align: center;
+        }
+        .subtitle {
+            color: #9e8fd4;
+            font-size: 13px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-top: 12px;
+            color: #00ffcc;
+            font-size: 14px;
+        }
+        input {
+            width: 100%;
+            padding: 9px;
+            margin-top: 5px;
+            background: #0d0221;
+            border: 1px solid #00ffcc;
+            color: #00ffcc;
+            box-sizing: border-box;
+            font-family: 'Courier New', monospace;
+        }
+        input:focus {
+            outline: none;
+            border-color: #ff007f;
+            box-shadow: 0 0 6px #ff007f;
+        }
+        .promo-box {
+            margin-bottom: 18px;
+            padding: 12px;
+            background: #0d0221;
+            border: 1px dashed #00ffcc;
+        }
+        .promo-form {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .promo-input {
+            margin-top: 0;
+            flex: 1;
+        }
+        .promo-btn {
+            width: auto;
+            margin-top: 0;
+            padding: 9px 14px;
+            background: #00ffcc;
+            color: #0d0221;
+            font-size: 13px;
+        }
+        .promo-btn:hover {
+            background: #ff007f;
+            color: #ffffff;
+        }
+        .promo-clear {
+            border-color: #ff007f;
+            color: #ff007f;
+            padding: 8px 10px;
+        }
+        .promo-error {
+            color: #ff007f;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+        .promo-active {
+            color: #00ffcc;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+        .summary-box {
+            margin-top: 18px;
+            padding-top: 12px;
+            border-top: 1px dashed #00ffcc;
+            font-size: 14px;
+        }
+        .summary-box p {
+            margin: 4px 0;
+        }
+        .summary-discount {
+            color: #ff007f;
+        }
+        .summary-total {
+            margin-top: 8px !important;
+            font-size: 17px;
+            font-weight: bold;
+            color: #00ffcc;
+        }
+        button[type="submit"].pay-btn {
+            width: 100%;
+            margin-top: 22px;
+            background: #ff007f;
+            color: #ffffff;
+            border: none;
+            padding: 12px;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            text-transform: uppercase;
+        }
+        button[type="submit"].pay-btn:hover {
+            background: #00ffcc;
+            color: #0d0221;
+        }
+        .nav-links {
+            margin-top: 18px;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        a {
+            color: #00ffcc;
+            text-decoration: none;
+            border: 1px solid #00ffcc;
+            padding: 6px 10px;
+            font-size: 13px;
+            display: inline-block;
+        }
+        a:hover {
+            background: #00ffcc;
+            color: #0d0221;
+        }
+    </style>
+</head>
+<body>
+    <div class="checkout-box">
+        <h1>💳 ПІДТВЕРДЖЕННЯ ТРАНЗАКЦІЇ</h1>
+        <div class="subtitle">// Введіть дані отримувача та промокод</div>
+
+        <div class="promo-box">
+            <form method="POST" action="{% url 'checkout_apply_promo' %}" class="promo-form">
+                {% csrf_token %}
+                <input type="text" name="promo_code" placeholder="Введіть промокод..."
+                       value="{{ applied_promo.code|default:'' }}" class="promo-input">
+                <button type="submit" class="promo-btn">⚡ Застосувати</button>
+                {% if applied_promo %}
+                    <a href="{% url 'checkout_clear_promo' %}" class="promo-clear">✖</a>
+                {% endif %}
+            </form>
+
+            {% if promo_error %}
+                <div class="promo-error">{{ promo_error }}</div>
+            {% endif %}
+
+            {% if applied_promo %}
+                <div class="promo-active">
+                    Активний промокод: <strong>{{ applied_promo.code }}</strong> (-{{ discount_percent }}%)
+                </div>
+            {% endif %}
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Повне ім'я отримувача:</label>
+            <input type="text" name="full_name" placeholder="Іван Коваленко" required>
+
+            <label>Електронна пошта (для чека):</label>
+            <input type="email" name="email" placeholder="gamer@example.com" required>
+
+            <label>Телефон:</label>
+            <input type="text" name="phone" placeholder="+380 XX XXX XX XX" required>
+
+            <div class="summary-box">
+                <p>Сума без знижки: ${{ subtotal_price }}</p>
+                {% if discount_amount > 0 %}
+                    <p class="summary-discount">
+                        Знижка ({{ applied_promo.code }}, -{{ discount_percent }}%): -${{ discount_amount }}
+                    </p>
+                {% endif %}
+                <p class="summary-total">До сплати: ${{ total_price }}</p>
+            </div>
+
+            <button type="submit" class="pay-btn">⚡ ОПЛАТИТИ ТА ОФОРМИТИ</button>
+        </form>
+
+        <div class="nav-links">
+            <a href="{% url 'cart_view' %}">⬅️ Назад до кошика</a>
+            <a href="{% url 'index' %}">🏠 На головну</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Реєстрація - Retro Cyber Game Store</title>
+    <style>
+        body { background-color: #0d0221; color: #00ffcc; font-family: 'Courier New', monospace; margin: 0; padding: 40px; display: flex; justify-content: center; align-items: center; height: 80vh; }
+        .auth-container { border: 2px solid #00ffcc; padding: 30px; background: #1a0a3a; box-shadow: 0 0 15px #00ffcc; width: 350px; }
+        h1 { color: #00ffcc; text-shadow: 2px 2px #ff007f; font-size: 24px; text-align: center; }
+        label { display: block; margin-top: 15px; color: #00ffcc; }
+        input { width: 100%; padding: 8px; margin-top: 5px; background: #0d0221; border: 1px solid #00ffcc; color: #00ffcc; box-sizing: border-box; font-family: 'Courier New', monospace; }
+        button { width: 100%; margin-top: 20px; background: #00ffcc; color: #0d0221; border: none; padding: 10px; font-weight: bold; cursor: pointer; font-family: 'Courier New', monospace; }
+        button:hover { background: #ff007f; color: white; }
+        .link { display: block; text-align: center; margin-top: 15px; color: #00ffcc; text-decoration: none; border: none; }
+        .link:hover { text-decoration: underline; background: none; }
+        .error { color: #ff007f; font-size: 14px; margin-top: 10px; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <h1>⚡ РЕЄСТРАЦІЯ</h1>
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+        <form method="POST">
+            {% csrf_token %}
+            <label>Логін:</label>
+            <input type="text" name="username" required>
+
+            <label>Gamer Tag (псевдонім):</label>
+            <input type="text" name="gamer_tag">
+            
+            <label>Пароль:</label>
+            <input type="password" name="password" required>
+            
+            <button type="submit">СТВОРИТИ АКАУНТ</button>
+        </form>
+        <a href="{% url 'login' %}" class="link">Вже є акаунт? Увійти</a>
+        <a href="{% url 'index' %}" class="link">⬅️ На головну</a>
+    </div>
+</body>
+</html>

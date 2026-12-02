@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Адмін-панель - Retro Cyber Game Store</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #090118;
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(255, 0, 127, 0.18), transparent 55%),
+                linear-gradient(rgba(0, 255, 204, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 204, 0.04) 1px, transparent 1px);
+            background-size: 100% 100%, 28px 28px, 28px 28px;
+            color: #e6fffb;
+            font-family: 'Courier New', monospace;
+            margin: 0;
+            padding: 28px 20px 50px;
+        }
+        .page-wrap {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .header-box {
+            border: 2px solid #ff007f;
+            background: #1a0a3a;
+            padding: 20px 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 0 16px rgba(255, 0, 127, 0.35);
+        }
+        h1 {
+            color: #ff007f;
+            text-shadow: 2px 2px 0 #00ffcc;
+            margin: 0 0 8px;
+            font-size: 26px;
+        }
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        a.btn {
+            color: #00ffcc;
+            text-decoration: none;
+            border: 1px solid #00ffcc;
+            background: #0d0221;
+            padding: 7px 13px;
+            font-size: 13px;
+            font-weight: bold;
+            display: inline-block;
+        }
+        a.btn:hover {
+            background: #00ffcc;
+            color: #090118;
+        }
+        .panel-box {
+            border: 2px solid #00ffcc;
+            background: rgba(24, 9, 54, 0.94);
+            padding: 20px 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 0 14px rgba(0, 255, 204, 0.22);
+        }
+        h2 {
+            color: #00ffcc;
+            margin: 0 0 16px;
+            font-size: 20px;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+        @media (max-width: 700px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .full-row {
+            grid-column: 1 / -1;
+        }
+        label {
+            display: block;
+            font-size: 12px;
+            color: #ff66b2;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"],
+        input[type="number"],
+        input[type="file"],
+        textarea {
+            width: 100%;
+            background: #090118;
+            color: #e6fffb;
+            border: 1px solid #00ffcc;
+            padding: 9px 11px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+        }
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 4px;
+        }
+        .checkbox-row input {
+            width: auto;
+        }
+        .form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+        .btn-submit {
+            background: #ff007f;
+            color: #ffffff;
+            border: 1px solid #ff007f;
+            padding: 10px 18px;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        .btn-submit:hover {
+            background: #00ffcc;
+            border-color: #00ffcc;
+            color: #090118;
+        }
+        .game-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            padding: 14px;
+            margin-bottom: 12px;
+            background: #0d0221;
+            border-left: 3px solid #00ffcc;
+        }
+        .game-row.blocked {
+            border-left-color: #ff007f;
+        }
+        .game-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .thumb {
+            width: 72px;
+            height: 48px;
+            object-fit: cover;
+            border: 1px solid #ff007f;
+            background: #1a0a3a;
+            flex-shrink: 0;
+        }
+        .thumb-placeholder {
+            width: 72px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px dashed #9e8fd4;
+            color: #9e8fd4;
+            font-size: 11px;
+            flex-shrink: 0;
+        }
+        .status-blocked {
+            color: #ff007f;
+            font-weight: bold;
+            font-size: 12px;
+        }
+        .status-ok {
+            color: #00ffcc;
+            font-weight: bold;
+            font-size: 12px;
+        }
+        .row-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .btn-toggle,
+        .btn-edit,
+        .btn-delete {
+            background: #1a0a3a;
+            color: #00ffcc;
+            border: 1px solid #00ffcc;
+            padding: 7px 11px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-toggle.block {
+            border-color: #ff9900;
+            color: #ffcc66;
+        }
+        .btn-edit {
+            border-color: #00ffcc;
+            color: #00ffcc;
+        }
+        .btn-delete {
+            border-color: #ff007f;
+            color: #ff66b2;
+        }
+        .btn-delete:hover {
+            background: #ff007f;
+            color: #ffffff;
+        }
+        .btn-toggle:hover,
+        .btn-edit:hover {
+            background: #00ffcc;
+            color: #090118;
+        }
+        .current-cover {
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 12px;
+            color: #9e8fd4;
+        }
+        .current-cover img {
+            width: 96px;
+            height: 64px;
+            object-fit: cover;
+            border: 1px solid #00ffcc;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrap">
+        <div class="header-box">
+            <h1>🛠️ АДМІН-ПАНЕЛЬ ВАУЛТУ</h1>
+            <p style="margin: 0; color: #00ffcc;">// Додавання, редагування, постери, видалення та керування покупкою</p>
+            <div class="nav-links">
+                <a href="{% url 'index' %}" class="btn">⬅️ Каталог</a>
+                <a href="{% url 'profile' %}" class="btn">👤 Профіль</a>
+            </div>
+        </div>
+
+        <div class="panel-box">
+            {% if editing_game %}
+                <h2>✏️ Редагувати гру: {{ editing_game.title }}</h2>
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="edit_game">
+                    <input type="hidden" name="game_id" value="{{ editing_game.id }}">
+                    <div class="form-grid">
+                        <div>
+                            <label>Назва гри</label>
+                            <input type="text" name="title" value="{{ editing_game.title }}" required>
+                        </div>
+                        <div>
+                            <label>Жанр</label>
+                            <input type="text" name="genre" value="{{ editing_game.genre }}" required>
+                        </div>
+                        <div>
+                            <label>Рік виходу</label>
+                            <input type="number" name="release_year" value="{{ editing_game.release_year }}" required>
+                        </div>
+                        <div>
+                            <label>Ціна ($)</label>
+                            <input type="text" name="price" value="{{ editing_game.price }}" required>
+                        </div>
+                        <div class="full-row">
+                            <label>Постер / обкладинка гри</label>
+                            <input type="file" name="cover" accept="image/*">
+                            {% if editing_game.cover %}
+                                <div class="current-cover">
+                                    <img src="{{ editing_game.cover.url }}" alt="{{ editing_game.title }}">
+                                    <label class="checkbox-row" style="margin: 0; color: #ff66b2;">
+                                        <input type="checkbox" name="remove_cover"> Видалити поточний постер
+                                    </label>
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="full-row">
+                            <label>Опис</label>
+                            <textarea name="description" rows="3" required>{{ editing_game.description }}</textarea>
+                        </div>
+                        <div class="full-row form-actions">
+                            <button type="submit" class="btn-submit">💾 ЗБЕРЕГТИ ЗМІНИ</button>
+                            <a href="{% url 'admin_panel' %}" class="btn">✖ Скасувати</a>
+                        </div>
+                    </div>
+                </form>
+            {% else %}
+                <h2>➕ Додати нову гру</h2>
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="add_game">
+                    <div class="form-grid">
+                        <div>
+                            <label>Назва гри</label>
+                            <input type="text" name="title" placeholder="Наприклад: Deus Ex (2000)" required>
+                        </div>
+                        <div>
+                            <label>Жанр</label>
+                            <input type="text" name="genre" placeholder="RPG / Stealth" required>
+                        </div>
+                        <div>
+                            <label>Рік виходу</label>
+                            <input type="number" name="release_year" placeholder="2000" required>
+                        </div>
+                        <div>
+                            <label>Ціна ($)</label>
+                            <input type="text" name="price" placeholder="9.99" required>
+                        </div>
+                        <div class="full-row">
+                            <label>Постер / обкладинка гри</label>
+                            <input type="file" name="cover" accept="image/*">
+                        </div>
+                        <div class="full-row">
+                            <label>Опис</label>
+                            <textarea name="description" rows="3" placeholder="Короткий опис гри..." required></textarea>
+                        </div>
+                        <div class="full-row checkbox-row">
+                            <input type="checkbox" name="block_buy" id="block_buy">
+                            <label for="block_buy" style="margin: 0; color: #00ffcc;">Одразу заборонити покупку цієї гри</label>
+                        </div>
+                        <div class="full-row">
+                            <button type="submit" class="btn-submit">⚡ ДОДАТИ ГРУ</button>
+                        </div>
+                    </div>
+                </form>
+            {% endif %}
+        </div>
+
+        <div class="panel-box">
+            <h2>🎮 Усі ігри в маркетплейсі</h2>
+            {% for game in games %}
+                <div class="game-row {% if game.id in disabled_game_ids %}blocked{% endif %}">
+                    <div class="game-left">
+                        {% if game.cover %}
+                            <img src="{{ game.cover.url }}" alt="{{ game.title }}" class="thumb">
+                        {% else %}
+                            <div class="thumb-placeholder">NO IMG</div>
+                        {% endif %}
+                        <div>
+                            <strong style="color: #00ffcc; font-size: 16px;">{{ game.title }}</strong>
+                            <span style="color: #9e8fd4; font-size: 13px;">(${{ game.price }} · {{ game.genre }} · {{ game.release_year }})</span>
+                            <div style="margin-top: 4px;">
+                                {% if game.id in disabled_game_ids %}
+                                    <span class="status-blocked">⛔ ПОКУПКУ ЗАБОРОНЕНО</span>
+                                {% else %}
+                                    <span class="status-ok">✔ ДОСТУПНО ДЛЯ ПОКУПКИ</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row-actions">
+                        <a href="{% url 'admin_panel' %}?edit={{ game.id }}" class="btn-edit">✏️ Редагувати</a>
+
+                        <form method="POST" style="margin: 0;">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="toggle_buy">
+                            <input type="hidden" name="game_id" value="{{ game.id }}">
+                            <button type="submit" class="btn-toggle {% if game.id not in disabled_game_ids %}block{% endif %}">
+                                {% if game.id in disabled_game_ids %}
+                                    🔓 Дозволити
+                                {% else %}
+                                    🚫 Заборонити
+                                {% endif %}
+                            </button>
+                        </form>
+
+                        <form method="POST" style="margin: 0;" onsubmit="return confirm('Видалити гру «{{ game.title|escapejs }}» з маркетплейсу?');">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="delete_game">
+                            <input type="hidden" name="game_id" value="{{ game.id }}">
+                            <button type="submit" class="btn-delete">🗑️ Видалити</button>
+                        </form>
+                    </div>
+                </div>
+            {% empty %}
+                <p style="color: #9e8fd4; margin: 0;">Ігор поки немає.</p>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
